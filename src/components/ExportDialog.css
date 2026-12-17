@@ -1,0 +1,60 @@
+.export-dialog {
+  width: min(460px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  color: #231f21;
+  background: white;
+  border: 1px solid #e9e7e2;
+  border-radius: 14px;
+  box-shadow: 0 16px 60px #231f2126;
+  font: 14px/1.35 Arial, Helvetica, sans-serif;
+}
+.export-dialog::backdrop { background: rgb(35 31 33 / 35%); }
+.export-dialog header { padding: 16px; gap: 10px; border-bottom: 1px solid #e9e7e2; }
+.export-dialog h2 { font-size: 21px; letter-spacing: -.7px; }
+.export-symbol, .export-close, .export-generate { display: inline-flex; align-items: center; justify-content: center; }
+.export-symbol, .export-close { width: 32px; height: 32px; flex: none; border-radius: 7px; }
+.export-symbol { background: #d8f8f5; }
+.export-close { margin-left: auto; background: #f5f4f0; border: 0; }
+.export-dialog form { display: block; margin: 0; }
+.export-body { padding: 22px 16px 20px; }
+.export-filters, .export-formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.export-filters > :last-child { grid-column: 1 / -1; }
+.export-dialog label, .export-dialog legend { font-size: 13px; font-weight: 600; }
+.export-select { position: relative; margin-top: 5px; }
+.export-select select { width: 100%; height: 40px; border-radius: 8px; }
+.export-select select:disabled { opacity: .6; cursor: default; }
+.export-select svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #666; }
+.export-select.with-icon select { padding-left: 32px; }
+@supports (appearance: base-select) {
+  .export-select select::picker(select) {
+    min-width: 0;
+    width: anchor-size(width);
+    max-height: min(18rem, 45dvh);
+    overflow-y: auto;
+    font-size: 14px;
+  }
+  .export-select option { overflow-wrap: anywhere; }
+}
+.export-dialog fieldset { min-width: 0; margin: 20px 0 0; padding: 0; border: 0; }
+.export-dialog legend { padding: 0; margin-bottom: 6px; }
+.export-format { display: flex; align-items: center; gap: 8px; padding: 9px 11px; min-height: 54px; border: 1px solid #e5e3de; border-radius: 8px; cursor: pointer; }
+.export-format svg { flex: none; color: #625e60; }
+.export-format strong, .export-format small { display: block; }
+.export-format small { color: #6f686a; font-weight: 400; font-size: 12px; }
+.export-format input { appearance: none; flex: none; width: 15px; height: 15px; margin: 0 0 0 auto; padding: 0; border: 1px solid #a6a2a3; border-radius: 50%; background: white; cursor: pointer; }
+.export-format:has(:checked) { border-color: #09b8b4; background: #e6f8f6; }
+.export-format:has(:checked) svg { color: #047e7d; }
+.export-format input:checked { border: 3px solid white; background: #008582; }
+.export-body p { margin: 12px 0 0; font-size: 13px; }
+.export-dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 16px; border-top: 1px solid #e9e7e2; }
+.export-dialog footer button { padding: 9px 13px; background: white; color: #231f21; font-size: 13px; }
+.export-dialog footer .export-generate { gap: 7px; border-color: #08dada; background: #08dada; font-weight: 600; }
+.export-dialog button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 400px) {
+  .export-dialog h2 { font-size: 18px; }
+  .export-format { padding: 8px; gap: 5px; }
+  .export-format small { font-size: 11px; }
+}

@@ -25,3 +25,18 @@ export function money(cents: bigint) {
 
 export const formatDate = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Date(date + 'T12:00:00').toLocaleDateString('en-US', options)
+
+export type ExpenseFilters = { year: string; month: string; categoryId: string }
+
+export const months = Array.from({ length: 12 }, (_, index) => {
+  const value = String(index + 1).padStart(2, '0')
+  return { value, label: formatDate('2000-' + value + '-01', { month: 'long' }) }
+})
+
+export function filterExpenses(expenses: Expense[], { year, month, categoryId }: ExpenseFilters) {
+  return expenses.filter(e => {
+    const [expenseYear, expenseMonth] = e.date.split('-')
+    return (!year || expenseYear === year) && (!month || expenseMonth === month) && (!categoryId || e.categoryId === categoryId)
+  })
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
+}

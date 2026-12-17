@@ -34,7 +34,7 @@ The routes live in `server/auth/router.ts` and the Supabase calls live in `serve
 
 Supabase Auth manages email and password credentials. A database trigger creates the application row, and row-level security lets each signed-in user read only their own row. [Supabase user management](https://supabase.com/docs/guides/auth/managing-user-data)
 
-Signed-in Supabase users save expenses to their account through the Supabase Data API. The entry form uses active personal categories. Filters, totals, and CSV exports also include historical expenses in archived categories. Expenses saved by older versions on this device remain visible on this browser.
+Signed-in Supabase users save expenses to their account through the Supabase Data API. The entry form uses active personal categories. Filters and totals also include historical expenses in archived categories. The dashboard and **Generate file** dialog both filter by month, year, and category. Select **All months** for a whole year, **All years** for a month across years, or both for the full history. Expenses saved by older versions on this device remain visible on this browser.
 
 Leaving both environment variables empty runs the browser-only tracker. Local accounts keep their existing expenses and register separately in Supabase.
 

@@ -1,4 +1,4 @@
-.entry select, .filters select {
+:is(.entry, .filters, .export-select) select {
   appearance: none;
   padding-inline: .65rem 1.7rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235b6060' stroke-width='1.4'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
@@ -8,11 +8,11 @@
   text-overflow: ellipsis;
 }
 .filters select { max-width: none; }
-.entry select:hover, .filters select:hover { border-color: #99c9c6; }
+:is(.entry, .filters, .export-select) select:hover:enabled { border-color: #99c9c6; }
 
 @supports (appearance: base-select) {
-  .entry select, .filters select, select::picker(select) { appearance: base-select; }
-  .entry select, .filters select {
+  :is(.entry, .filters, .export-select) select, select::picker(select) { appearance: base-select; }
+  :is(.entry, .filters, .export-select) select {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
