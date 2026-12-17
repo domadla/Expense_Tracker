@@ -1,42 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ExpenseForm } from './components/ExpenseForm'
 import { Transactions } from './components/Transactions'
 import { Spending } from './components/Spending'
 import { Login } from './components/Login'
-import { currentAccount, expenseKey, sessionKey } from './data/accounts'
-import { configurationError, supabase } from './data/supabase'
+import { expenseKey } from './data/expenses'
+import { useAuthSession } from './auth/useAuthSession'
 import type { Expense } from './data/expenses'
 import './App.css'
 import './components/Dropdown.css'
 
 export default function App() {
-  const [account, setAccount] = useState<string | null | undefined>(() =>
-    supabase || configurationError ? undefined : currentAccount())
-  const [logoutError, setLogoutError] = useState('')
-  useEffect(() => {
-    if (!supabase) return
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setAccount(session ? 'supabase.' + session.user.id : null)
-      setLogoutError('')
-    })
-    return () => data.subscription.unsubscribe()
-  }, [])
+  const { account, configurationError, submit, logout, logoutError } = useAuthSession()
   if (configurationError) return <main><p role="alert">{configurationError}</p></main>
   if (account === undefined) return <main><p role="status">Loading your session…</p></main>
-  if (!account) return <Login onLogin={setAccount} />
-  async function logout() {
-    if (supabase) {
-      try {
-        const { error } = await supabase.auth.signOut({ scope: 'local' })
-        if (error) setLogoutError(error.message)
-      } catch {
-        setLogoutError('Unable to log out. Check your connection and try again.')
-      }
-    } else {
-      sessionStorage.removeItem(sessionKey)
-      setAccount(null)
-    }
-  }
+  if (!account) return <Login onSubmit={submit} />
   return <>
     {logoutError && <p role="alert">{logoutError}</p>}
     <Tracker key={account} account={account} onLogout={logout} />

@@ -4,15 +4,26 @@
 
 1. Open your Supabase project. In **SQL Editor**, run [the users migration](supabase/migrations/20261217000000_create_users.sql) once. It creates `public.users` and adds a row for each existing and future Supabase Auth user.
 2. Enable the Email provider in **Authentication → Sign In / Providers**. Under **Authentication → URL Configuration**, set the **Site URL** to your app's address. For local development the default Vite address is `http://localhost:5173`. Confirmation emails return users to this URL.
-3. In the project’s **Connect** dialog, copy the project URL and publishable key. From the repository root in PowerShell, run `Copy-Item .env.example .env.local`. Fill in both entries in `.env.local` with your project values. The publishable key is intended for browser use. Keep secret and service-role keys server-side. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
+3. In the project’s **Connect** dialog, copy the project URL and publishable key. Set both values in `.env` or `.env.local` in the repository root. The publishable key is intended for browser use. Keep secret and service-role keys server-side. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
 
    ```dotenv
    VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
    VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_KEY
    ```
 
-4. Run `npm install` and `npm run dev`. Restart Vite after changing the environment. For a deployment, set the same variables in the hosting provider’s build environment, update the Site URL to your deployed address, and rebuild.
+4. With Node.js 22.18+ or 24+, run `npm install` and `npm run dev` to start the tracker and its API together. Restart Vite after changing the environment. To deploy, set the same variables at build time and runtime, run `npm run build`, then `npm start` on a Node host. The server serves the built tracker and API on `PORT` (default 3000). Set the Supabase Site URL to your deployed HTTPS address.
 5. Open **Create account** in the tracker. If email confirmation is enabled, follow the email link. Check **Authentication → Users** and **Table Editor → public.users** for the same user ID, then verify you can log out and log back in.
+
+### Authentication API
+
+Both endpoints accept JSON with `email` and `password`. The server normalizes email addresses, validates credentials, and uses the project’s publishable key to call Supabase Auth.
+
+| Endpoint | Result |
+| --- | --- |
+| `POST /api/auth/signup` | Requires an 8-character minimum password. Returns `confirm-email` when confirmation is required, or a session if Supabase signs the user in immediately. |
+| `POST /api/auth/login` | Returns a session on success. An incorrect email or password returns HTTP 401. |
+
+The routes live in `server/auth/router.ts` and the Supabase calls live in `server/auth/service.ts`. In the browser, `src/auth/authApi.ts` passes a successful session to the Supabase client. `useAuthSession.ts` handles session changes and logout. Run `npm test` to exercise both routes against a local test service.
 
 ### User schema and storage
 

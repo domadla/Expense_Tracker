@@ -1,5 +1,4 @@
 const accountKey = (email: string) => 'expense-tracker.account.' + email
-export const expenseKey = (email: string) => 'expense-tracker.expenses.' + email
 export const sessionKey = 'expense-tracker.session'
 
 async function verifier(password: string, salt: string) {

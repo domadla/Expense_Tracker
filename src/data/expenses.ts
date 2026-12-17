@@ -1,3 +1,5 @@
+export const expenseKey = (account: string) => 'expense-tracker.expenses.' + account
+
 export const categories = ['Home & living', 'Food & drink', 'Transport', 'Entertainment'] as const
 export type Category = typeof categories[number]
 export type Expense = { id: string; date: string; description: string; category: Category; cents: number }
