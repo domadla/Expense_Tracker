@@ -1,0 +1,49 @@
+.entry select, .filters select {
+  appearance: none;
+  padding-inline: .65rem 1.7rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235b6060' stroke-width='1.4'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
+  background-size: .9rem;
+  background-repeat: no-repeat;
+  background-position: right .5rem center;
+  text-overflow: ellipsis;
+}
+.filters select { max-width: none; }
+.entry select:hover, .filters select:hover { border-color: #99c9c6; }
+
+@supports (appearance: base-select) {
+  .entry select, .filters select, select::picker(select) { appearance: base-select; }
+  .entry select, .filters select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: .65rem;
+    background-image: none;
+  }
+  select::picker-icon {
+    content: '';
+    width: .45rem;
+    height: .45rem;
+    border: solid #606765;
+    border-width: 0 1px 1px 0;
+    rotate: 45deg;
+    margin: -.2rem .1rem 0 .4rem;
+  }
+  select:open::picker-icon { rotate: 225deg; margin-top: .2rem; }
+  select:open { border-color: #047e7d; }
+  select::picker(select) {
+    margin-block: .3rem;
+    min-width: max-content;
+    padding: .3rem;
+    background: white;
+    border: 1px solid #e4e6e1;
+    border-radius: .65rem;
+    box-shadow: 0 .4rem 1.3rem #231f211a;
+    color: #231f21;
+    font: 400 .9rem/1.4 Arial, Helvetica, sans-serif;
+  }
+  select option { padding: .48rem .65rem; border-radius: .38rem; cursor: pointer; }
+  select option:disabled { display: none; }
+  select option:checked { background: #dcf6f3; color: #155653; }
+  select option:hover, select option:focus-visible { background: #edf6f4; outline: 1px solid #99c9c6; outline-offset: -1px; }
+  select option::checkmark { order: 1; margin-inline-start: auto; color: #047e7d; }
+}
