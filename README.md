@@ -14,6 +14,12 @@
 4. With Node.js 22.18+ or 24+, run `npm install` and `npm run dev` to start the tracker and its API together. Restart Vite after changing the environment. To deploy, set the same variables at build time and runtime, run `npm run build`, then `npm start` on a Node host. The server serves the built tracker and API on `PORT` (default 3000). Set the Supabase Site URL to your deployed HTTPS address.
 5. Open **Create account** in the tracker. If email confirmation is enabled, follow the email link. Check **Authentication → Users** and **Table Editor → public.users** for the same user ID, then verify you can log out and log back in.
 
+### Deploy to Vercel
+
+Use the **Vite** framework preset with the repository root as the Root Directory. Keep the default build command (`npm run build`) and output directory (`dist`). Vercel serves the frontend from `dist` and deploys `api/auth/[action].ts` as the function for login and signup.
+
+In **Project Settings → Environment Variables**, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for **Production** and any **Preview** deployments that need accounts. Deploy the updated source after saving the variables. For email confirmations, set the Supabase **Site URL** to the production HTTPS address.
+
 ### Authentication API
 
 Both endpoints accept JSON with `email` and `password`. The server normalizes email addresses, validates credentials, and uses the project’s publishable key to call Supabase Auth.

@@ -1,4 +1,8 @@
 {
+  "compilerOptions": {
+    "module": "nodenext",
+    "rewriteRelativeImportExtensions": true
+  },
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
