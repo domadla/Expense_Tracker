@@ -14,7 +14,7 @@ type Props = {
 export function CredentialsForm({ action, onSubmit, onBusy, initialEmail = '', onGoToLogin }: Props) {
   const register = action === 'signup'
   const [error, setError] = useState('')
-  const [signupFeedback, setSignupFeedback] = useState<{ email: string; repeated: boolean } | null>(null)
+  const [confirmationEmail, setConfirmationEmail] = useState('')
   const emailInput = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
 
@@ -25,7 +25,6 @@ export function CredentialsForm({ action, onSubmit, onBusy, initialEmail = '', o
     const data = new FormData(form)
     const email = String(data.get('email')).trim()
     const password = String(data.get('password'))
-    setSignupFeedback(null)
     if (register && password !== data.get('confirm')) {
       setError('The passwords must match.')
       return
@@ -35,17 +34,8 @@ export function CredentialsForm({ action, onSubmit, onBusy, initialEmail = '', o
     onBusy?.(true)
     try {
       if (await onSubmit(action, { email, password }) === 'confirm-email') {
-        // This records a request made in this tab, not the existence of an account.
-        const key = 'expense-tracker.last-signup.' + (import.meta.env.VITE_SUPABASE_URL || 'local')
-        let repeated = false
-        try {
-          repeated = sessionStorage.getItem(key) === email.toLowerCase()
-          sessionStorage.setItem(key, email.toLowerCase())
-        } catch {
-          // The login and confirmation paths also work with browser storage disabled.
-        }
         form.reset()
-        setSignupFeedback({ email, repeated })
+        setConfirmationEmail(email)
       }
     } catch (error) {
       setError(error instanceof Error && !(error instanceof TypeError) ? error.message : 'Unable to access your account. Try again.')
@@ -55,16 +45,14 @@ export function CredentialsForm({ action, onSubmit, onBusy, initialEmail = '', o
     }
   }
 
-  if (signupFeedback) {
-    const { email, repeated } = signupFeedback
+  if (confirmationEmail) {
     return <div className="signup-result">
       <div role="status" className="auth-feedback auth-guidance">
-        <strong>{repeated ? 'Signup already requested' : 'Account already registered'}</strong>
-        <p>To finish creating your account, open the confirmation link if it arrives at <b>{email}</b>.</p>
-        <p>If you already have verified your account, you can log in.</p>
+        <strong>Confirmation email sent</strong>
+        <p>Open the link sent to <b>{confirmationEmail}</b> to confirm your account.</p>
       </div>
-      <button type="button" className="add" onClick={() => onGoToLogin?.(email)}>Log in</button>
-      <button type="button" className="create-link" onClick={() => setSignupFeedback(null)}>Use another email</button>
+      <button type="button" className="add" onClick={() => onGoToLogin?.(confirmationEmail)}>Log in</button>
+      <button type="button" className="create-link" onClick={() => setConfirmationEmail('')}>Use another email</button>
     </div>
   }
   return <form className="credentials" onSubmit={submit} onChange={() => setError('')}>
