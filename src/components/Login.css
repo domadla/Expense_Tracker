@@ -1,0 +1,31 @@
+main.login-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+.login-column { width: min(100%, 420px); }
+.auth-card { padding: clamp(20px, 2vw, 28px); }
+form.credentials { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.credentials label { font-size: max(.76rem, 13px); }
+.credentials input { min-height: 44px; font-size: 16px; }
+.credentials .add { grid-column: 1; min-height: 44px; font-size: max(.85rem, 14px); }
+.credentials .add:hover { background: #08cdcd; }
+.credentials .add:disabled { opacity: .65; }
+.auth-error { color: #982c30; font-size: 14px; margin: 0; }
+.create-link {
+  display: block;
+  margin: 1rem auto 0;
+  padding: .25rem .5rem;
+  border: 0;
+  background: transparent;
+  font-size: max(.85rem, 14px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.signup-dialog { width: min(420px, calc(100% - 2rem)); color: inherit; }
+.signup-dialog::backdrop { background: rgb(35 31 33 / 35%); }
+.dialog-close { width: 32px; height: 32px; font-size: 20px; line-height: 1; }
+.tracker-header { margin-bottom: 1.4rem; }
+.tracker-header h1 { margin: 0; }
+.tracker-header button { padding: .55rem 1rem; }
