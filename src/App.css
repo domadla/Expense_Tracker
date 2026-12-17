@@ -30,6 +30,7 @@ td { height: 2.94rem; border-bottom: 1px solid #f4f3ef; font-weight: 600; }
 th:first-child,td:first-child { padding-left: 1.4rem; }
 td:first-child,footer { font-weight: 400; color: #615d5e; font-size: .8rem; }
 td:nth-child(2) { width: 39%; overflow-wrap: anywhere; }
+.device-note { display: block; font-weight: 400; color: #615d5e; }
 td:nth-child(4),th:nth-child(4) { text-align: right; }
 th:last-child,td:last-child { width: 5.2rem; text-align: right; padding-right: 1.4rem; }
 td button { width: 1.9rem; height: 1.8rem; padding: .35rem; border-radius: .4rem; }

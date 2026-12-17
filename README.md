@@ -2,7 +2,7 @@
 
 ## Connect to Supabase
 
-1. Open your Supabase project. In **SQL Editor**, run [the users migration](supabase/migrations/20261217000000_create_users.sql) once. It creates `public.users` and adds a row for each existing and future Supabase Auth user.
+1. In your Supabase project’s **SQL Editor**, run any unapplied files in [supabase/migrations](supabase/migrations) in filename order. They create the user and expense tables, personal categories, and row-level access policies.
 2. Enable the Email provider in **Authentication → Sign In / Providers**. Under **Authentication → URL Configuration**, set the **Site URL** to your app's address. For local development the default Vite address is `http://localhost:5173`. Confirmation emails return users to this URL.
 3. In the project’s **Connect** dialog, copy the project URL and publishable key. Set both values in `.env` or `.env.local` in the repository root. The publishable key is intended for browser use. Keep secret and service-role keys server-side. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
 
@@ -34,7 +34,9 @@ The routes live in `server/auth/router.ts` and the Supabase calls live in `serve
 
 Supabase Auth manages email and password credentials. A database trigger creates the application row, and row-level security lets each signed-in user read only their own row. [Supabase user management](https://supabase.com/docs/guides/auth/managing-user-data)
 
-Leaving both variables empty runs the original browser-only account system. Existing local users register separately in Supabase. Expenses stay in browser storage and each Supabase user starts with a separate expense list on that browser. The original local accounts and lists are available in browser-only mode.
+Signed-in Supabase users save expenses to their account through the Supabase Data API. The entry form uses active personal categories. Filters, totals, and CSV exports also include historical expenses in archived categories. Expenses saved by older versions on this device remain visible on this browser.
+
+Leaving both environment variables empty runs the browser-only tracker. Local accounts keep their existing expenses and register separately in Supabase.
 
 ## React + TypeScript + Vite
 

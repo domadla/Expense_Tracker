@@ -12,7 +12,7 @@ export function useAuthSession() {
   useEffect(() => {
     if (!supabase) return
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setAccount(session ? 'supabase.' + session.user.id : null)
+      setAccount(session?.user.id ?? null)
       setLogoutError('')
     })
     return () => data.subscription.unsubscribe()
