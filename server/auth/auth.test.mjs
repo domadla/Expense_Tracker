@@ -19,7 +19,12 @@ test('signup and login through the HTTP API', async t => {
     calls.push({ path: request.originalUrl, email: request.body.email, key: request.get('apikey') })
     next()
   })
-  upstream.post('/auth/v1/signup', (request, response) => response.json({ id: 'new-user', email: request.body.email }))
+  upstream.post('/auth/v1/signup', (request, response) => {
+    if (request.body.email === 'existing@example.com') {
+      return response.status(422).json({ error_code: 'user_already_exists', msg: 'User already registered' })
+    }
+    return response.json({ id: 'new-user', email: request.body.email })
+  })
   upstream.post('/auth/v1/token', (request, response) => {
     if (request.body.password !== 'test password') {
       return response.status(400).json({ error_code: 'invalid_credentials', msg: 'Invalid login credentials' })
@@ -31,8 +36,7 @@ test('signup and login through the HTTP API', async t => {
   })
   const authUrl = await listen(upstream, t)
   const url = await listen(createAuthApi({ VITE_SUPABASE_URL: authUrl, VITE_SUPABASE_PUBLISHABLE_KEY: 'test-key' }), t)
-  const email = '  Test@Example.com  '
-  function post(action, password) {
+  function post(action, password, email = '  Test@Example.com  ') {
     return fetch(url + '/api/auth/' + action, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }),
     })
@@ -45,6 +49,10 @@ test('signup and login through the HTTP API', async t => {
   const signup = await post('signup', 'test password')
   assert.deepEqual(await signup.json(), { state: 'confirm-email' })
   assert.deepEqual(calls[0], { path: '/auth/v1/signup', email: 'test@example.com', key: 'test-key' })
+
+  const existing = await post('signup', 'test password', ' Existing@Example.com ')
+  assert.equal(existing.status, 409)
+  assert.deepEqual(await existing.json(), { error: 'This email is already registered. Log in with your existing password.' })
 
   const denied = await post('login', 'wrong')
   assert.equal(denied.status, 401)

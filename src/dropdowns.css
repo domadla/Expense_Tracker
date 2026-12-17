@@ -7,7 +7,6 @@
   background-position: right .5rem center;
   text-overflow: ellipsis;
 }
-.filters select { max-width: none; }
 :is(.entry, .filters, .export-select) select:hover:enabled { border-color: #99c9c6; }
 
 @supports (appearance: base-select) {

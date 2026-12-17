@@ -1,5 +1,5 @@
 import { AuthClient } from '@supabase/supabase-js'
-import type { AuthAction, AuthResult, Credentials } from '../../shared/auth.ts'
+import { registeredEmailMessage, type AuthAction, type AuthResult, type Credentials } from '../../shared/auth.ts'
 
 export type AuthConfig = { url: string; publishableKey: string }
 
@@ -45,6 +45,9 @@ export async function authenticate(config: AuthConfig, action: AuthAction, crede
       ? await auth.signUp(credentials)
       : await auth.signInWithPassword(credentials)
     if (error) {
+      if (action === 'signup' && (error.code === 'user_already_exists' || error.code === 'email_exists')) {
+        throw new AuthRequestError(409, registeredEmailMessage)
+      }
       if (error.status === 429) throw new AuthRequestError(429, 'Too many attempts. Wait a moment and try again.')
       if (error.code === 'invalid_credentials') throw new AuthRequestError(401, 'Email or password is incorrect.')
       if (error.status && error.status >= 400 && error.status < 500) {

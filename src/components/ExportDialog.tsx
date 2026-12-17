@@ -1,28 +1,18 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { exportExpenses, type ExportFormat } from '../data/expenseExport'
 import { filterExpenses, months, type ExpenseFilters, type TrackerData } from '../data/expenses'
+import { Icon } from './Icon'
 import './ExportDialog.css'
-
-const iconPaths = {
-  download: 'M12 3v11m-4-4 4 4 4-4M5 14v5h14v-5',
-  calendar: 'M4 6h16v14H4zM4 10h16M8 3v5m8-5v5',
-  xlsx: 'M5 3h9l5 5v13H5zM14 3v6h5M8 12h8v6H8zM8 15h8m-4-3v6',
-  pdf: 'M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6',
-  close: 'm6 6 12 12M18 6 6 18',
-}
-
-function Icon({ name }: { name: keyof typeof iconPaths }) {
-  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={iconPaths[name]} /></svg>
-}
 
 type Props = {
   data: TrackerData
   years: string[]
   initialFilters: ExpenseFilters
   onClose: () => void
+  onGenerated: (filename: string) => void
 }
 
-export function ExportDialog({ data, years, initialFilters, onClose }: Props) {
+export function ExportDialog({ data, years, initialFilters, onClose, onGenerated }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [filters, setFilters] = useState(initialFilters)
   const [format, setFormat] = useState<ExportFormat>('pdf')
@@ -38,8 +28,9 @@ export function ExportDialog({ data, years, initialFilters, onClose }: Props) {
     setBusy(true)
     setError('')
     try {
-      await exportExpenses(format, filters, rows, data.categories)
+      const filename = await exportExpenses(format, filters, rows, data.categories)
       dialog.current?.close()
+      onGenerated(filename)
     } catch {
       setError('Unable to generate the file. Please try again.')
     } finally {

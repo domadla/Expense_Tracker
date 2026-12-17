@@ -1,3 +1,5 @@
+import { registeredEmailMessage } from '../../shared/auth'
+
 const accountKey = (email: string) => 'expense-tracker.account.' + email
 export const sessionKey = 'expense-tracker.session'
 
@@ -15,7 +17,7 @@ export async function authenticate(email: string, password: string, register: bo
   if (register) {
     const salt = crypto.randomUUID()
     const hash = await verifier(password, salt)
-    if (localStorage.getItem(key)) return 'An account already exists with this email.'
+    if (localStorage.getItem(key)) return registeredEmailMessage
     localStorage.setItem(key, JSON.stringify({ salt, hash }))
   } else {
     const stored = localStorage.getItem(key)

@@ -1,0 +1,9 @@
+.delete-expense-dialog { width: min(390px, calc(100% - 24px)); padding: 20px; border: 1px solid #e9e7e2; border-radius: 14px; color: inherit; box-shadow: 0 16px 60px #231f2126; }
+.delete-expense-dialog::backdrop { background: rgb(35 31 33 / 35%); }
+.delete-expense-dialog h2 { font-size: 21px; }
+.delete-expense-dialog p { margin: 12px 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.delete-expense-dialog [role="alert"] { color: #893436; }
+.delete-expense-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.delete-expense-actions button { padding: 9px 14px; font-size: 14px; }
+.delete-expense-actions button:last-child { background: #96383c; color: white; border-color: #96383c; font-weight: 600; }
+.delete-expense-actions button:disabled { opacity: .6; cursor: default; }

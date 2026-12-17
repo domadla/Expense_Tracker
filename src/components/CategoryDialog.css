@@ -1,0 +1,32 @@
+.category-dialog {
+  width: min(460px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px);
+  margin: auto; padding: 0; color: #231f21; background: white; border: 1px solid #e9e7e2;
+  border-radius: 14px; box-shadow: 0 16px 60px #231f2126; font: 14px/1.4 Arial, Helvetica, sans-serif;
+}
+.category-dialog::backdrop { background: rgb(35 31 33 / 35%); }
+.category-dialog[open] { display: flex; flex-direction: column; }
+.category-dialog header { flex: none; justify-content: flex-start; gap: 10px; padding: 16px; border-bottom: 1px solid #e9e7e2; }
+.category-dialog h2 { font-size: 21px; letter-spacing: -.7px; }
+.category-dialog button { padding: 6px 10px; font-size: 13px; }
+.category-dialog button:disabled { opacity: .55; cursor: default; }
+.category-dialog .category-close { margin-left: auto; width: 32px; height: 32px; padding: 0; border: 0; font-size: 20px; }
+.category-body { padding: 16px; overflow-y: auto; }
+.category-body form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; margin: 0; }
+.category-body label { grid-column: 1 / -1; font-size: 13px; }
+.category-body input { width: 100%; min-width: 0; height: 38px; padding: 0 10px; background: white; }
+.category-primary { background: #08dada; border-color: #08dada; font-weight: 600; }
+.category-body ul { margin-top: 12px; }
+.category-body li { min-height: 46px; padding: 6px 0; gap: 6px; font-size: 14px; }
+.category-body li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.category-body li form { flex: 1; grid-template-columns: minmax(0, 1fr) auto auto; }
+.category-dialog .category-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border-radius: 8px; }
+.category-icon:hover:enabled { color: #155653; border-color: #99c9c6; background: #edf6f4; }
+.category-remove { color: #893436; }
+.category-remove:hover:enabled { color: #842d32; border-color: #ddb5b7; background: #fcf1f2; }
+.category-feedback { flex: none; overflow-wrap: anywhere; }
+.category-feedback:not(:empty) { display: flex; gap: 8px; align-items: center; padding: 12px 16px; background: #e6f8f6; border-top: 1px solid #b7e4df; color: #155653; font-weight: 600; }
+.category-feedback svg { flex: none; }
+.category-feedback.category-error { background: #fcf1f2; border-color: #ebccce; color: #893436; }
+.category-body details { padding-top: 12px; border-top: 1px solid #e9e7e2; }
+.category-body summary { cursor: pointer; font-weight: 600; }
+.category-body p { margin: 8px 0; font-size: 13px; }

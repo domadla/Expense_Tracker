@@ -1,11 +1,20 @@
 main { max-width: 1400px; margin: auto; padding: 1.5rem 3% 6.5rem 3.33%; }
 h1 { font-size: 3rem; letter-spacing: -.16rem; line-height: 1.2; margin-bottom: 1.4rem; }
 h2 { font-size: 1.4rem; letter-spacing: -.055rem; }
+.tracker-header { margin-bottom: 1.4rem; }
+.tracker-header h1 { margin: 0; }
+.tracker-header button { padding: .55rem 1rem; }
 .dashboard { display: grid; grid-template-columns: minmax(0,2.37fr) minmax(0,1fr); grid-template-areas: "entry summary" "transactions breakdown"; gap: 1.2rem 1.4rem; }
 .card,.summary { border-radius: 1rem; }
 .card { background: white; border: 1px solid #ebe9e5; }
 .entry,.summary,.breakdown { padding: 1.3rem 1.45rem; }
 .entry { grid-area: entry; }
+.edit-categories { padding: .45rem .75rem; font-size: max(.8rem, 13px); background: white; }
+.tracker-notice { position: fixed; z-index: 1; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); width: max-content; pointer-events: none; }
+.tracker-notice:not(:empty) { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid #b7e4df; border-radius: 10px; background: #e6f8f6; box-shadow: 0 4px 16px #231f211a; color: #155653; font: 600 14px/1.4 Arial, Helvetica, sans-serif; }
+.tracker-notice svg { flex: none; }
+.tracker-notice span { overflow-wrap: anywhere; }
+:is(.tracker-notice, .category-feedback)[data-removal="true"]:not(:empty) { background: #fcf1f2; border-color: #ebccce; color: #893436; }
 form { display: grid; grid-template-columns: 1.15fr 2fr 1.3fr .85fr auto; gap: .65rem; align-items: end; margin-top: 1rem; }
 label { min-width: 0; font-size: .76rem; font-weight: 600; }
 label input,label select { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: 0 .6rem; height: 2.65rem; font-size: .85rem; font-weight: 400; }
@@ -14,39 +23,36 @@ select:invalid { color: #706c6d; }
 .summary { grid-area: summary; background: #08dada; }
 header,.total,.filters { display: flex; align-items: center; }
 header { justify-content: space-between; gap: .5rem; }
-.summary strong,th { font-size: .66rem; text-transform: uppercase; letter-spacing: .07rem; }
+.summary strong,:where(.transactions) th { font-size: .66rem; text-transform: uppercase; letter-spacing: .07rem; }
 .summary button { background: #241f22; color: white; border: 0; padding: .5rem .7rem; font-size: .76rem; }
 .total { font-size: 3.35rem; font-weight: 750; letter-spacing: -.15rem; gap: .75rem; margin-top: .95rem; }
 .total small { border-radius: 1rem; background: #acf5ee; font-size: .65rem; padding: .25rem .56rem; letter-spacing: .025rem; }
 .transactions { grid-area: transactions; overflow: hidden; }
 .transactions header { padding: .95rem 1.4rem; }
 .filters { gap: .5rem; flex-wrap: wrap; min-width: 0; }
-.filters select { height: 2.25rem; padding: 0 .45rem; font-size: .8rem; max-width: 7.7rem; }
+.filters select { height: 2.25rem; padding-block: 0; font-size: .8rem; }
 .scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
-th,td { padding: 0 .65rem; }
-th { height: 2.1rem; background: #f4f3ef; color: #686465; }
-td { height: 2.94rem; border-bottom: 1px solid #f4f3ef; font-weight: 600; }
-th:first-child,td:first-child { padding-left: 1.4rem; }
-td:first-child,footer { font-weight: 400; color: #615d5e; font-size: .8rem; }
-td:nth-child(2) { width: 39%; overflow-wrap: anywhere; }
+:where(.transactions) table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+:where(.transactions) th,:where(.transactions) td { padding: 0 .65rem; }
+:where(.transactions) th { height: 2.1rem; background: #f4f3ef; color: #686465; }
+:where(.transactions) td { height: 2.94rem; border-bottom: 1px solid #f4f3ef; font-weight: 600; }
+:where(.transactions) th:first-child,:where(.transactions) td:first-child { padding-left: 1.4rem; }
+:where(.transactions) td:first-child,footer { font-weight: 400; color: #615d5e; font-size: .8rem; }
+:where(.transactions) td:nth-child(2) { width: 39%; overflow-wrap: anywhere; }
 .device-note { display: block; font-weight: 400; color: #615d5e; }
-td:nth-child(4),th:nth-child(4) { text-align: right; }
-th:last-child,td:last-child { width: 5.2rem; text-align: right; padding-right: 1.4rem; }
-td button { width: 1.9rem; height: 1.8rem; padding: .35rem; border-radius: .4rem; }
-td svg { width: 100%; height: 100%; }
-.badge { display: inline-block; border-radius: 2rem; padding: .25rem .6rem; font-size: .66rem; white-space: nowrap; }
-.badge-0 { background: #efefeb; color: #504f44; }
-.badge-1 { background: #dcf6f3; color: #155653; }
-.badge-2 { background: #ebf4f3; color: #315e5f; }
-.badge-3 { background: #f2edef; color: #63555c; }
+:where(.transactions) td:nth-child(4),:where(.transactions) th:nth-child(4) { text-align: right; }
+:where(.transactions) th:last-child,:where(.transactions) td:last-child { width: 5.2rem; text-align: right; padding-right: 1.4rem; }
+:where(.transactions) td button { width: 1.9rem; height: 1.8rem; padding: .35rem; border-radius: .4rem; }
+:where(.transactions) td svg { width: 100%; height: 100%; }
+.badge { display: inline-block; border-radius: 2rem; padding: .25rem .6rem; font-size: .66rem; white-space: nowrap; background: color-mix(in srgb, var(--category-color) 20%, white); border: 1px solid var(--category-color); }
+@supports (color: contrast-color(red)) {
+  .badge { background: var(--category-color); color: contrast-color(var(--category-color)); }
+}
 footer { padding: .55rem 1.4rem; }
 .breakdown { grid-area: breakdown; display: flex; flex-direction: column; justify-content: space-between; }
+.breakdown-amount { display: grid; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+.breakdown-amount small { color: #615d5e; font-size: .78rem; }
 .bar { display: flex; gap: .18rem; height: .85rem; border-radius: 1rem; overflow: hidden; }
-.color-0 { background: #08dada; }
-.color-1 { background: #047e7d; }
-.color-2 { background: #99d8d5; }
-.color-3 { background: #262124; }
 ul { list-style: none; padding: 0; }
 li { display: flex; align-items: center; gap: .55rem; min-height: 3.35rem; font-size: .85rem; }
 li + li { border-top: 1px solid #f4f3ef; }
@@ -58,7 +64,7 @@ li b { margin-left: auto; font-size: .9rem; }
   .dashboard { grid-template-columns: minmax(0,1fr); grid-template-areas: "entry" "summary" "transactions" "breakdown"; }
   form { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .add { grid-column: span 2; }
-  table { min-width: 34rem; }
+  :where(.transactions) table { min-width: 34rem; }
   .breakdown { gap: 1.5rem; }
   .transactions header { flex-wrap: wrap; }
 }

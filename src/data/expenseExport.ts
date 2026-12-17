@@ -26,7 +26,7 @@ export async function exportExpenses(format: ExportFormat, { year, month, catego
       [{ value: 'Total', fontWeight: 'bold' }, null, null, amountCell(total)],
     ]
     await writeWorkbook(rows, { sheet: 'Expenses', columns: [16, 48, 24, 24].map(width => ({ width })) }).toFile(filename)
-    return
+    return filename
   }
 
   const [{ default: pdfMake }, { default: fonts }] = await Promise.all([
@@ -49,4 +49,5 @@ export async function exportExpenses(format: ExportFormat, { year, month, catego
       }, layout: 'lightHorizontalLines' },
     ],
   }).download(filename)
+  return filename
 }

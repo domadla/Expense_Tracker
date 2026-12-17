@@ -2,7 +2,7 @@ import { Tracker } from './components/Tracker'
 import { Login } from './components/Login'
 import { useAuthSession } from './auth/useAuthSession'
 import './App.css'
-import './components/Dropdown.css'
+import './dropdowns.css'
 
 export default function App() {
   const { account, configurationError, submit, logout, logoutError } = useAuthSession()

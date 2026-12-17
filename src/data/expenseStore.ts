@@ -1,7 +1,8 @@
-import { defaultCategories, type Expense, type TrackerData } from './expenses'
+import { type Expense, type TrackerData } from './expenses'
+import { localCategories } from './categoryStore'
 import { supabase } from './supabase'
 
-type DeviceExpense = { id: string; date: string; description: string; category: string; cents: string | number }
+type DeviceExpense = { id: string; date: string; description: string; category: string; categoryId?: string; cents: string | number }
 
 function deviceKey(account: string) {
   return 'expense-tracker.expenses.' + (supabase ? 'supabase.' : '') + account
@@ -25,7 +26,7 @@ async function readPages<T extends { id: string }>(page: (after: string) => Prom
 
 async function loadRemote(account: string): Promise<TrackerData> {
   const client = supabase
-  if (!client) return { categories: [...defaultCategories], expenses: [] }
+  if (!client) return { categories: localCategories(account), expenses: [] }
   const [categories, expenses] = await Promise.all([
     readPages(async after => {
       const query = client.from('expense_categories').select('id,name,display_order,is_archived')
@@ -53,16 +54,25 @@ export async function loadTracker(account: string): Promise<TrackerData> {
   const data = await loadRemote(account)
   // Preserve entries saved by earlier versions on this device, including renamed categories.
   const byName = new Map(data.categories.map(c => [c.name, c]))
-  for (const row of deviceExpenses(account)) {
-    let category = byName.get(row.category)
+  const byId = new Map(data.categories.map(c => [c.id, c]))
+  const deviceRows = deviceExpenses(account)
+  let linked = false
+  for (const row of deviceRows) {
+    let category = row.categoryId ? byId.get(row.categoryId) : byName.get(row.category)
     if (!category) {
       category = { id: 'device:' + row.category, name: row.category, archived: true }
       byName.set(row.category, category)
+      byId.set(category.id, category)
       data.categories.push(category)
+    }
+    if (!row.categoryId && !category.id.startsWith('device:')) {
+      row.categoryId = category.id
+      linked = true
     }
     data.expenses.push({ id: 'device:' + row.id, date: row.date, description: row.description,
       categoryId: category.id, cents: BigInt(row.cents), deviceOnly: !!supabase })
   }
+  if (linked) localStorage.setItem(deviceKey(account), JSON.stringify(deviceRows))
   return data
 }
 
@@ -70,7 +80,9 @@ export async function addExpense(account: string, expense: Expense): Promise<Exp
   if (!supabase) {
     const entries = deviceExpenses(account)
     if (!entries.some(e => e.id === expense.id)) {
-      entries.push({ id: expense.id, date: expense.date, description: expense.description, category: expense.categoryId, cents: expense.cents.toString() })
+      const category = localCategories(account).find(c => c.id === expense.categoryId && !c.archived)
+      if (!category) throw new Error('Choose an active category for this expense.')
+      entries.push({ id: expense.id, date: expense.date, description: expense.description, category: category.name, categoryId: category.id, cents: expense.cents.toString() })
       localStorage.setItem(deviceKey(account), JSON.stringify(entries))
     }
     return { ...expense, id: 'device:' + expense.id }

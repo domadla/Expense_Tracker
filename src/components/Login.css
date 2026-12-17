@@ -12,7 +12,17 @@ form.credentials { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .credentials .add { grid-column: 1; min-height: 44px; font-size: max(.85rem, 14px); }
 .credentials .add:hover { background: #08cdcd; }
 .credentials .add:disabled { opacity: .65; }
-.auth-error { color: #982c30; font-size: 14px; margin: 0; }
+.auth-feedback { padding: 12px 14px; border: 1px solid; border-radius: 8px; font: 14px/1.45 Arial, Helvetica, sans-serif; overflow-wrap: anywhere; }
+.auth-feedback strong { display: block; font-weight: 700; }
+.auth-feedback p { margin: 3px 0 0; }
+.signup-result { display: grid; gap: 14px; margin-top: 16px; }
+.signup-result .add { grid-column: 1; min-height: 44px; font-size: 14px; }
+.signup-result .create-link { margin: 0 auto; }
+.auth-guidance { color: #403c38; background: #faf9f7; border-color: #e5e2dc; }
+.auth-guidance p + p { margin-top: 8px; }
+.auth-error { background: #fcf1f2; color: #893436; border-color: #ebccce; }
+.signup-login { margin: 0; text-align: center; font-size: 14px; color: #615d5e; }
+.signup-login button { border: 0; padding: 2px 4px; background: transparent; color: #075c5b; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .create-link {
   display: block;
   margin: 1rem auto 0;
@@ -26,6 +36,3 @@ form.credentials { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .signup-dialog { width: min(420px, calc(100% - 2rem)); color: inherit; }
 .signup-dialog::backdrop { background: rgb(35 31 33 / 35%); }
 .dialog-close { width: 32px; height: 32px; font-size: 20px; line-height: 1; }
-.tracker-header { margin-bottom: 1.4rem; }
-.tracker-header h1 { margin: 0; }
-.tracker-header button { padding: .55rem 1rem; }

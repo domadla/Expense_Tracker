@@ -2,7 +2,7 @@ import express, { type ErrorRequestHandler, type RequestHandler } from 'express'
 import type { AuthAction } from '../../shared/auth.ts'
 import { authenticate, AuthRequestError, parseCredentials, type AuthConfig } from './service.ts'
 
-export function createAuthRouter(config: AuthConfig) {
+function createAuthRouter(config: AuthConfig) {
   const router = express.Router()
   router.use((_request, response, next) => {
     response.set('Cache-Control', 'no-store')
