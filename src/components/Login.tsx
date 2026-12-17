@@ -1,5 +1,6 @@
 ﻿import { useRef, useState, type FormEvent } from 'react'
 import { authenticate } from '../data/accounts'
+import { supabase } from '../data/supabase'
 import './Login.css'
 
 function Credentials({ register = false, onLogin, onBusy }: {
@@ -8,12 +9,14 @@ function Credentials({ register = false, onLogin, onBusy }: {
   onBusy?: (busy: boolean) => void
 }) {
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const email = String(data.get('email')).trim().toLowerCase()
     const password = String(data.get('password'))
+    setNotice('')
     if (register && password !== data.get('confirm')) {
       setError('The passwords must match.')
       return
@@ -22,11 +25,20 @@ function Credentials({ register = false, onLogin, onBusy }: {
     setBusy(true)
     onBusy?.(true)
     try {
+      if (supabase) {
+        const credentials = { email, password }
+        const { data, error } = register
+          ? await supabase.auth.signUp(credentials)
+          : await supabase.auth.signInWithPassword(credentials)
+        if (error) setError(error.message)
+        else if (register && !data.session) setNotice('Check your email to confirm your account, then log in.')
+        return
+      }
       const message = await authenticate(email, password, register)
       if (message) setError(message)
       else onLogin(email)
     } catch {
-      setError('Unable to access your local account. Enable browser storage and use HTTPS or localhost.')
+      setError(supabase ? 'Unable to reach Supabase. Check your connection and try again.' : 'Unable to access your local account. Enable browser storage and use HTTPS or localhost.')
     } finally {
       setBusy(false)
       onBusy?.(false)
@@ -37,6 +49,7 @@ function Credentials({ register = false, onLogin, onBusy }: {
     <label>Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : undefined} placeholder={register ? 'At least 8 characters' : 'Enter your password'} /></label>
     {register && <label>Confirm password<input name="confirm" type="password" autoComplete="new-password" required placeholder="Re-enter your password" /></label>}
     {error && <p role="alert" className="auth-error">{error}</p>}
+    {notice && <p role="status">{notice}</p>}
     <button className="add" disabled={busy}>{busy ? 'Please wait…' : register ? 'Create account' : 'Log in'}</button>
   </form>
 }
